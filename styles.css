@@ -393,7 +393,20 @@ code,
 }
 
 .example-block {
-  margin-top: 1rem;
+  grid-area: examples;
+  min-width: 0;
+}
+
+.example-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.example-heading .section-label {
+  margin: 0;
 }
 
 .example-row {
@@ -414,7 +427,10 @@ code,
 
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.03fr) minmax(320px, 0.97fr);
+  grid-template:
+    "editor inspector" auto
+    "examples inspector" 1fr
+    / minmax(0, 1.03fr) minmax(320px, 0.97fr);
   gap: 1rem;
   max-width: 100%;
 }
@@ -432,6 +448,14 @@ code,
 .editor-column,
 .inspector-column {
   min-width: 0;
+}
+
+.editor-column {
+  grid-area: editor;
+}
+
+.inspector-column {
+  grid-area: inspector;
 }
 
 .editor-label {
@@ -854,7 +878,14 @@ input:focus {
     text-align: center;
   }
 
-  .workspace-grid,
+  .workspace-grid {
+    grid-template:
+      "editor"
+      "inspector"
+      "examples"
+      / minmax(0, 1fr);
+  }
+
   .info-grid {
     grid-template-columns: 1fr;
   }
@@ -870,20 +901,6 @@ input:focus {
     flex-direction: column;
     align-items: start;
     max-width: 100%;
-  }
-
-  .input-row {
-    grid-template-columns: 1fr;
-  }
-
-  #load-sample,
-  .copy-button {
-    width: 100%;
-  }
-
-  .analysis-top {
-    flex-direction: column;
-    align-items: stretch;
   }
 
   .footer-content {
