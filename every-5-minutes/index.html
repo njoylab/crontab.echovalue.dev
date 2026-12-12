@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Run a cron job every 5 minutes | echoValue</title>
+		<meta name="description" content="Use */5 in the minute field to run a task twelve times an hour. Each hour starts a new cycle at minute zero." />
+		<link rel="canonical" href="https://crontab.echovalue.dev/every-5-minutes/" />
+		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../styles.css?v=7" />
+	</head>
+	<body>
+		<main class="workspace terms-page cron-guide">
+			<a href="../" class="navbar-brand">echoValue <span class="brand-product">crontab</span></a>
+			<article class="terms-content">
+				<p class="section-label">Cron guide</p>
+				<h1>Run a cron job every 5 minutes</h1>
+				<p class="hero-copy">Use */5 in the minute field to run a task twelve times an hour. Each hour starts a new cycle at minute zero.</p>
+				<p class="guide-expression"><code>*/5 * * * *</code></p>
+				<a class="ghost-link" href="../#cron=*%2F5+*+*+*+*">Open in parser</a>
+				<h2>How the five-minute step works</h2>
+				<p>The first run of the hour is at :00, followed by :05, :10 and so on through :55. If you enable the job at 10:03, its next run is at 10:05. The four asterisks leave hours, days and months unrestricted.</p>
+				<h2>Offset the start by two minutes</h2>
+				<p>Run at :02, :07, :12 and so on through :57. This can help stagger jobs that would otherwise start together.</p>
+				<p><a href="../#cron=2-59%2F5+*+*+*+*"><code>2-59/5 * * * *</code> · Preview this variation</a></p>
+			</article>
+		</main>
+	</body>
+</html>

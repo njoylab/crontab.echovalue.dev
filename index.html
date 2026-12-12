@@ -50,7 +50,7 @@
 			content="Parse cron expressions in the browser, explain schedules in plain language, and preview the next runs."
 		/>
 		<meta property="twitter:image" content="https://crontab.echovalue.dev/og-image.svg" />
-		<link rel="stylesheet" href="./styles.css?v=6" />
+		<link rel="stylesheet" href="./styles.css?v=7" />
 		<script type="application/ld+json">
 			{
 				"@context": "https://schema.org",
@@ -159,9 +159,12 @@
 
 				<section class="workspace-grid tool-panel" aria-label="Cron parser">
 					<div class="editor-column">
-						<label class="editor-label" for="cron-input">Cron expression</label>
+						<div class="editor-heading">
+							<label class="editor-label" for="cron-input">Cron expression</label>
+							<button class="field-chip" id="copy-link" type="button">Copy link</button>
+						</div>
 						<div class="input-row">
-							<input id="cron-input" type="text" spellcheck="false" value="" />
+							<input id="cron-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="*/5 * * * *" />
 							<button class="ghost-link copy-button" id="copy-input" type="button">Copy</button>
 						</div>
 						<p class="editor-footnote">
@@ -173,6 +176,16 @@
 							<button class="field-chip" type="button" data-field="weekday">weekday</button>
 							or shortcuts like <code>@daily</code>.
 						</p>
+						<div class="zone-row">
+							<label for="time-zone">Time zone</label>
+							<select id="time-zone"></select>
+						</div>
+						<p id="zone-warning" role="alert" hidden></p>
+						<details class="builder">
+							<summary>Build a schedule</summary>
+							<div id="builder-fields"></div>
+							<p class="editor-footnote">For custom lists or ranges, edit the expression above.</p>
+						</details>
 					</div>
 
 					<div class="inspector-column">
@@ -182,6 +195,7 @@
 								<h2>What this schedule means</h2>
 							</div>
 							<div id="analysis-list" class="analysis-list" role="status" aria-live="polite" aria-atomic="true"></div>
+							<p id="countdown" hidden></p>
 						</section>
 					</div>
 
@@ -249,6 +263,16 @@
 					</div>
 				</section>
 
+				<section class="content-section" aria-labelledby="guides-title">
+					<h2 id="guides-title">Common cron schedules</h2>
+					<div class="related-row">
+						<a href="./every-5-minutes/">Every 5 minutes</a>
+						<a href="./every-hour/">Every hour</a>
+						<a href="./every-weekday-at-9am/">Weekdays at 9 AM</a>
+						<a href="./first-day-of-month/">First day of the month</a>
+					</div>
+				</section>
+
 				<section class="content-section faq-section" aria-labelledby="faq-title">
 					<div class="section-copy">
 						<p class="section-label">FAQ</p>
@@ -262,6 +286,14 @@
 						<details>
 							<summary>Does parsing leave the browser?</summary>
 							<p>No. Validation, explanation, and next-run preview are handled client-side.</p>
+						</details>
+						<details>
+							<summary>Which time zone does the preview use?</summary>
+							<p>The default is your browser’s time zone. Choose UTC or the zone used by your scheduler. The preview skips missing times and includes both occurrences of a repeated hour. Your scheduler may handle clock changes differently.</p>
+						</details>
+						<details>
+							<summary>What does Copy link share?</summary>
+							<p>The expression and selected time zone are in the URL fragment. Anyone with the link can see both. Copy alone copies just the expression.</p>
 						</details>
 						<details>
 							<summary>Are seconds supported?</summary>
@@ -314,6 +346,6 @@
 
 		<script src="./assets/js/nav-toggle.js?v=2"></script>
 		<script src="./assets/js/theme-toggle.js?v=2"></script>
-		<script type="module" src="./app.js?v=3"></script>
+		<script type="module" src="./app.js?v=4"></script>
 	</body>
 </html>

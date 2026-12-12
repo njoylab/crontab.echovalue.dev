@@ -109,7 +109,7 @@ test("impossible dates return an explicit bounded-preview notice", t => {
 
 test("descriptions combine clock time, enumerate mixed steps and explain day operators", t => {
   at(t, "2026-10-29T12:00:00Z");
-  assert.equal(parseExpression("15 14 1 * *").explanation, "At 14:15. On day 1 of the month. Every month.");
+  assert.equal(parseExpression("15 14 1 * *").explanation, "At 14:15 on the first day of every month.");
   assert.match(parseExpression("*/15,7 * * * *").explanation, /At minutes 0, 7, 15, 30, and 45 past every hour/);
   assert.match(parseExpression("0 0 1 * MON").explanation, /On day 1 of the month or on Monday/);
   assert.match(parseExpression("0 0 */2 * MON").explanation, / and on Monday/);
@@ -131,4 +131,42 @@ test("autumn DST includes both occurrences in chronological order", t => {
   assert.deepEqual(runs("30 2 * * *").slice(0, 3), [
     "2026-10-25T00:30:00.000Z", "2026-10-25T01:30:00.000Z", "2026-10-26T01:30:00.000Z",
   ]);
+});
+
+test("common schedules are concise without rounding irregular steps", () => {
+  for (const [expression, expected] of [
+    ["*/5 * * * *", "Every 5 minutes."],
+    ["0 */2 * * *", "Every 2 hours."],
+    ["0 9 * * MON-FRI", "Every weekday at 09:00."],
+    ["0 0 * * SAT,SUN", "Every Saturday and Sunday at midnight."],
+    ["@daily", "Every day at midnight."],
+    ["@hourly", "Every hour."],
+    ["@monthly", "At midnight on the first day of every month."],
+    ["@yearly", "Every January 1 at midnight."],
+  ]) {
+    assert.equal(parseExpression(expression).explanation, expected, expression);
+  }
+  assert.match(parseExpression("*/7 * * * *").explanation, /0, 7, 14, .*56 past every hour/);
+  assert.match(parseExpression("0 */5 * * *").explanation, /00, 05, 10, 15, and 20/);
+  assert.match(parseExpression("0 9 * JAN MON-FRI").explanation, /In January/);
+});
+
+test("selected time zone determines the calendar, including fractional offsets", t => {
+  at(t, "2026-12-31T17:00:00Z", "America/New_York");
+  assert.equal(parseExpression("@yearly", "Asia/Kathmandu").nextRuns[0].toISOString(), "2026-12-31T18:15:00.000Z");
+  assert.equal(parseExpression("@yearly", "UTC").nextRuns[0].toISOString(), "2027-01-01T00:00:00.000Z");
+  assert.equal(parseExpression("@yearly").nextRuns[0].toISOString(), "2027-01-01T05:00:00.000Z");
+});
+
+test("selected zone handles a repeated hour even when the first occurrence has passed", t => {
+  at(t, "2026-10-25T00:45:00Z");
+  const state = parseExpression("30 2 * * SUN", "Europe/Rome");
+  assert.equal(state.nextRuns[0].toISOString(), "2026-10-25T01:30:00.000Z");
+});
+
+test("selected zone skips missing local minutes and sorts repeated minutes", t => {
+  at(t, "2026-10-24T23:59:00Z");
+  const dates = parseExpression("*/15 2 * * *", "Europe/Rome").nextRuns;
+  assert.deepEqual(dates.map(date => date.toISOString().slice(11, 16)), ["00:00","00:15","00:30","00:45","01:00"]);
+  assert.equal(parseExpression("30 2 28 MAR *", "Europe/Rome").nextRuns[0].toISOString(), "2028-03-28T00:30:00.000Z");
 });

@@ -36,8 +36,8 @@ const FIELD_LIMITS = {
 };
 
 const FIELD_ORDER = ["minute", "hour", "dayOfMonth", "month", "weekday"];
-const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+export const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MACROS = {
   "@yearly": "0 0 1 1 *",
   "@annually": "0 0 1 1 *",
@@ -50,7 +50,7 @@ const MACROS = {
 
 const PREVIEW_YEARS = 32;
 
-export function parseExpression(rawValue) {
+export function parseExpression(rawValue, timeZone) {
   const compact = rawValue.trim().replace(/\s+/g, " ");
 
   if (!compact) {
@@ -71,7 +71,7 @@ export function parseExpression(rawValue) {
       };
     }
 
-    return buildCronState(mapped.split(" "), compact, compact);
+    return buildCronState(mapped.split(" "), compact, compact, timeZone);
   }
 
   const tokens = compact.split(" ");
@@ -83,10 +83,10 @@ export function parseExpression(rawValue) {
     };
   }
 
-  return buildCronState(tokens, compact, null);
+  return buildCronState(tokens, compact, null, timeZone);
 }
 
-function buildCronState(fieldValues, rawExpression, macro) {
+function buildCronState(fieldValues, rawExpression, macro, timeZone) {
   const fields = {};
   const fieldErrors = [];
 
@@ -108,7 +108,7 @@ function buildCronState(fieldValues, rawExpression, macro) {
   }
 
   const normalized = fieldValues.join(" ");
-  const nextRuns = computeNextRuns(fields, 5);
+  const nextRuns = computeNextRuns(fields, 5, timeZone);
   const previewNotice = nextRuns.length === 0
     ? `No matching runs in the next ${PREVIEW_YEARS} years. Check the calendar fields.`
     : nextRuns.length < 5
@@ -217,46 +217,64 @@ function expandRange(start, end, step, values, fieldName) {
   }
 }
 
+function regularStep(values, size) {
+  if (!values || values.length === size) return 1;
+  if (values.length < 2 || values[0] !== 0) return null;
+  const step = values[1];
+  // A step such as */7 resets each hour, so the gap across hours differs.
+  return values.length * step === size && values.every((v, i) => v === i * step) ? step : null;
+}
+
 function describeSchedule(fields) {
   const minutes = fields.minute.wildcard ? null : [...fields.minute.values].sort((a, b) => a - b);
   const hours = fields.hour.wildcard ? null : [...fields.hour.values].sort((a, b) => a - b);
+  const minuteStep = regularStep(minutes, 60);
+  const hourStep = regularStep(hours, 24);
   let time;
   if (minutes?.length === 1 && hours?.length === 1) {
-    time = `At ${String(hours[0]).padStart(2, "0")}:${String(minutes[0]).padStart(2, "0")}`;
+    time = hours[0] === 0 && minutes[0] === 0
+      ? "midnight"
+      : `${String(hours[0]).padStart(2, "0")}:${String(minutes[0]).padStart(2, "0")}`;
+    const { dayOfMonth, weekday, month } = fields;
+    if (month.wildcard && dayOfMonth.wildcard) {
+      if (weekday.wildcard) return `Every day at ${time}.`;
+      const days = [...weekday.values].sort().join("");
+      if (days === "12345") return `Every weekday at ${time}.`;
+      if (days === "06") return `Every Saturday and Sunday at ${time}.`;
+      return `Every ${joinWords([...weekday.values].sort().map(day => WEEKDAY_NAMES[day]))} at ${time}.`;
+    }
+    if (weekday.wildcard && dayOfMonth.values?.size === 1 && dayOfMonth.values.has(1)) {
+      if (month.wildcard) return `At ${time} on the first day of every month.`;
+      if (month.values.size === 1) return `Every ${MONTH_NAMES[[...month.values][0] - 1]} 1 at ${time}.`;
+    }
+    time = `At ${time}`;
+  } else if (hourStep === 1 && minuteStep) {
+    time = minuteStep === 1 ? "Every minute" : `Every ${minuteStep} minutes`;
+  } else if (hourStep && minutes?.length === 1 && minutes[0] === 0) {
+    time = hourStep === 1 ? "Every hour" : `Every ${hourStep} hours`;
   } else {
-    const minuteText = !minutes || minutes.length === 60
+    const minuteText = minuteStep === 1
       ? "Every minute"
       : `At ${minutes.length === 1 ? "minute" : "minutes"} ${joinWords(minutes.map(String))}`;
-    const hourText = !hours || hours.length === 24
+    const hourText = hourStep === 1
       ? "every hour"
       : `hour${hours.length === 1 ? "" : "s"} ${joinWords(hours.map(value => String(value).padStart(2, "0")))}`;
-    time = `${minuteText} ${!minutes || minutes.length === 60 ? "during" : "past"} ${hourText}`;
+    time = `${minuteText} ${minuteStep === 1 ? "during" : "past"} ${hourText}`;
   }
 
   const dom = describeField(fields.dayOfMonth, "dayOfMonth");
   const weekday = describeField(fields.weekday, "weekday");
-  let days = "Every day";
-  if (!fields.dayOfMonth.wildcard && !fields.weekday.wildcard) {
+  let days = dom || weekday;
+  if (dom && weekday) {
     const operator = fields.dayOfMonth.restricted && fields.weekday.restricted ? "or" : "and";
     days = `${dom} ${operator} ${weekday[0].toLowerCase()}${weekday.slice(1)}`;
-  } else if (!fields.dayOfMonth.wildcard) {
-    days = dom;
-  } else if (!fields.weekday.wildcard) {
-    days = weekday;
   }
 
-  return `${time}. ${days}. ${describeField(fields.month, "month")}.`;
+  return [time, days, describeField(fields.month, "month")].filter(Boolean).join(". ") + ".";
 }
 
 function describeField(field, fieldName) {
-  if (field.wildcard) {
-    const phrases = {
-      dayOfMonth: "Every day of the month",
-      month: "Every month",
-      weekday: "Every day of the week",
-    };
-    return phrases[fieldName];
-  }
+  if (field.wildcard) return null;
 
   const values = [...field.values].sort((a, b) => a - b);
   if (values.length === 1) {
@@ -270,7 +288,7 @@ function fieldLabel(fieldName) {
   const labels = {
     dayOfMonth: "Days of month",
     month: "Months",
-    weekday: "Weekdays",
+    weekday: "Days of the week",
   };
 
   return labels[fieldName];
@@ -312,35 +330,65 @@ function joinWords(values) {
   return `${values.slice(0, -1).join(", ")}, and ${values.at(-1)}`;
 }
 
-function computeNextRuns(fields, amount) {
-  const now = new Date();
-  let cursor = new Date(Math.floor(now.getTime() / 60000) * 60000 + 60000);
-  const limit = new Date(now.getTime());
-  limit.setFullYear(limit.getFullYear() + PREVIEW_YEARS);
-  const results = [];
+const MINUTE = 60000;
+const DAY = 1440 * MINUTE;
 
-  while (cursor < limit && results.length < amount) {
-    if (!matchesField(cursor.getMonth() + 1, fields.month)) {
-      cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
-      continue;
+function computeNextRuns(fields, amount, timeZone) {
+  const clock = new Intl.DateTimeFormat("en-US", {
+    timeZone, year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", hourCycle: "h23",
+  });
+
+  // Represent wall-clock fields on a UTC calendar, independent of the host zone.
+  function offsetAt(instant) {
+    const parts = {};
+    for (const { type, value } of clock.formatToParts(instant)) {
+      if (type !== "literal") parts[type] = Number(value);
     }
-    if (!matchesDay(cursor, fields)) {
-      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 1);
-      continue;
-    }
-    if (matchesField(cursor.getMinutes(), fields.minute) && matchesField(cursor.getHours(), fields.hour)) {
-      results.push(new Date(cursor.getTime()));
-    }
-    // Advance real elapsed time to retain both occurrences of a repeated DST hour.
-    cursor = new Date(cursor.getTime() + 60000);
+    return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute) - instant;
   }
 
-  return results;
+  const now = Math.floor(Date.now() / MINUTE) * MINUTE;
+  const localNow = now + offsetAt(now);
+  const limit = new Date(localNow);
+  limit.setUTCFullYear(limit.getUTCFullYear() + PREVIEW_YEARS);
+  const results = [];
+  const day = new Date(localNow);
+  day.setUTCHours(0, 0, 0, 0);
+
+  while (day < limit && results.length < amount) {
+    if (!matchesField(day.getUTCMonth() + 1, fields.month)) {
+      day.setUTCMonth(day.getUTCMonth() + 1, 1);
+      continue;
+    }
+    if (matchesDay(day, fields)) {
+      // Try both sides of any offset change. Round-tripping discards skipped
+      // minutes and keeps both instants of a repeated local time.
+      const midnight = day.getTime();
+      const offsets = new Set([offsetAt(midnight - DAY), offsetAt(midnight), offsetAt(midnight + DAY), offsetAt(midnight + 2 * DAY)]);
+      const matches = [];
+      for (const offset of offsets) {
+        let found = 0;
+        for (let minute = 0; minute < 1440; minute++) {
+          const wallTime = midnight + minute * MINUTE;
+          const instant = wallTime - offset;
+          if (instant <= now || wallTime >= limit) continue;
+          if (!matchesField(Math.floor(minute / 60), fields.hour) || !matchesField(minute % 60, fields.minute)) continue;
+          if (offsetAt(instant) !== offset) continue;
+          matches.push(new Date(instant));
+          if (++found === amount) break;
+        }
+      }
+      results.push(...matches.sort((a, b) => a - b));
+    }
+    day.setUTCDate(day.getUTCDate() + 1);
+  }
+  return results.slice(0, amount);
 }
 
 function matchesDay(date, fields) {
-  const domMatch = matchesField(date.getDate(), fields.dayOfMonth);
-  const weekdayMatch = matchesField(date.getDay(), fields.weekday);
+  const domMatch = matchesField(date.getUTCDate(), fields.dayOfMonth);
+  const weekdayMatch = matchesField(date.getUTCDay(), fields.weekday);
   const domRestricted = fields.dayOfMonth.restricted;
   const weekdayRestricted = fields.weekday.restricted;
 

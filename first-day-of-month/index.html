@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Run a cron job on the first day of every month | echoValue</title>
+		<meta name="description" content="Set the day of the month to 1 to run at midnight as each month begins. This schedule also works in February and leap years." />
+		<link rel="canonical" href="https://crontab.echovalue.dev/first-day-of-month/" />
+		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../styles.css?v=7" />
+	</head>
+	<body>
+		<main class="workspace terms-page cron-guide">
+			<a href="../" class="navbar-brand">echoValue <span class="brand-product">crontab</span></a>
+			<article class="terms-content">
+				<p class="section-label">Cron guide</p>
+				<h1>Run a cron job on the first day of every month</h1>
+				<p class="hero-copy">Set the day of the month to 1 to run at midnight as each month begins. This schedule also works in February and leap years.</p>
+				<p class="guide-expression"><code>0 0 1 * *</code></p>
+				<a class="ghost-link" href="../#cron=0+0+1+*+*">Open in parser</a>
+				<h2>How monthly schedules work</h2>
+				<p>The first two zeros select 00:00 and the third field selects day 1. Leave the weekday unrestricted so the job also runs when a month starts on a weekend. The shortcut <code>@monthly</code> gives the same schedule.</p>
+				<h2>Run on the first day of each quarter</h2>
+				<p>Restrict the month field to January, April, July and October for a quarterly run at midnight.</p>
+				<p><a href="../#cron=0+0+1+JAN%2CAPR%2CJUL%2COCT+*"><code>0 0 1 JAN,APR,JUL,OCT *</code> · Preview this variation</a></p>
+			</article>
+		</main>
+	</body>
+</html>

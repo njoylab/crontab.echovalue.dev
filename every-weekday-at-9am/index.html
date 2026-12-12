@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Run a cron job every weekday at 9 AM | echoValue</title>
+		<meta name="description" content="Run at 09:00 Monday through Friday in the scheduler’s time zone. The range includes both Monday and Friday." />
+		<link rel="canonical" href="https://crontab.echovalue.dev/every-weekday-at-9am/" />
+		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../styles.css?v=7" />
+	</head>
+	<body>
+		<main class="workspace terms-page cron-guide">
+			<a href="../" class="navbar-brand">echoValue <span class="brand-product">crontab</span></a>
+			<article class="terms-content">
+				<p class="section-label">Cron guide</p>
+				<h1>Run a cron job every weekday at 9 AM</h1>
+				<p class="hero-copy">Run at 09:00 Monday through Friday in the scheduler’s time zone. The range includes both Monday and Friday.</p>
+				<p class="guide-expression"><code>0 9 * * MON-FRI</code></p>
+				<a class="ghost-link" href="../#cron=0+9+*+*+MON-FRI">Open in parser</a>
+				<h2>Which days are included?</h2>
+				<p>The minute is 0 and the hour is 9. The day of the month and month stay unrestricted. <code>1-5</code> is the numeric equivalent of <code>MON-FRI</code>. A holiday that falls on a weekday still matches.</p>
+				<h2>Start half an hour later</h2>
+				<p>Use 09:30 for a weekday report. Select the same time zone as your scheduler in the preview to check when the report will arrive.</p>
+				<p><a href="../#cron=30+9+*+*+MON-FRI"><code>30 9 * * MON-FRI</code> · Preview this variation</a></p>
+			</article>
+		</main>
+	</body>
+</html>

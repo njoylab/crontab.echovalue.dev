@@ -55,7 +55,7 @@
   --color-border-hover: #b0b0b5;
   --color-border-subtle: #e8e8ed;
   --color-text-primary: #1d1d1f;
-  --color-text-secondary: #6e6e73;
+  --color-text-secondary: #626267;
   --color-text-muted: #5f6368;
   --color-accent: #0066cc;
   --color-accent-hover: #007a99;
@@ -181,7 +181,7 @@ code,
 }
 
 .navbar-brand .brand-product {
-  color: var(--ev-color-success);
+  color: var(--color-success);
   font-weight: 500;
 }
 
@@ -417,6 +417,7 @@ code,
 }
 
 .example-chip {
+  font-size: 0.875rem;
   cursor: pointer;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -458,10 +459,90 @@ code,
   grid-area: inspector;
 }
 
-.editor-label {
-  display: inline-block;
-  margin-bottom: 0.65rem;
-  font-size: 0.86rem;
+.editor-heading,
+.zone-row,
+.builder label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.editor-heading {
+  margin-bottom: 0.5rem;
+}
+
+.zone-row,
+.builder {
+  margin-top: 1rem;
+}
+
+.zone-row label,
+.builder label {
+  color: var(--color-text-secondary);
+}
+
+.zone-row label {
+  flex-shrink: 0;
+}
+
+select {
+  min-width: 0;
+  width: 65%;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-hover);
+  color: var(--color-text-primary);
+  background: var(--color-surface-muted);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.builder summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--color-accent-hover);
+}
+
+.builder label {
+  margin-top: 0.5rem;
+}
+
+.builder select {
+  width: 54%;
+}
+
+#zone-warning {
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+#countdown {
+  color: var(--color-success);
+  font: 500 0.9rem/1.5 var(--font-mono);
+  margin: 0.8rem 0 0;
+}
+
+#copy-link:disabled {
+  color: var(--color-text-secondary);
+  cursor: default;
+  text-decoration: none;
+}
+
+.field-chip.current {
+  background: var(--color-accent-soft);
+  outline: 2px solid var(--color-accent);
+  border-radius: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
 }
 
 .input-row {
@@ -537,7 +618,9 @@ input:focus {
 }
 
 .analysis-list {
+  overflow-wrap: anywhere;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -549,6 +632,7 @@ input:focus {
 
 .analysis-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   align-items: start;
@@ -591,9 +675,8 @@ input:focus {
 }
 
 .runs-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  display: grid;
+  gap: 0.3rem;
   margin-top: 0.85rem;
 }
 
@@ -603,7 +686,8 @@ input:focus {
   border-radius: var(--radius-sm);
   background: var(--color-overlay);
   border: 1px solid var(--color-overlay-border);
-  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
 }
 
 .content-section {
@@ -747,6 +831,33 @@ input:focus {
   cursor: pointer;
 }
 
+.cron-guide {
+  max-width: 760px;
+  min-height: 100vh;
+}
+
+.cron-guide h1,
+.cron-guide h2 {
+  line-height: 1.2;
+}
+
+.cron-guide .section-label {
+  margin: 2rem 0 0.6rem;
+}
+
+.cron-guide .guide-expression {
+  margin: 1.5rem 0 0.75rem;
+  font: 500 1.5rem/1.5 var(--font-mono);
+}
+
+.cron-guide a:not(.navbar-brand) {
+  color: var(--color-accent-hover);
+}
+
+.cron-guide p:last-child {
+  margin-top: 0.8rem;
+}
+
 .terms-page {
   padding-bottom: 2rem;
 }
@@ -878,6 +989,12 @@ input:focus {
     text-align: center;
   }
 
+  .tool-panel,
+  .inspector-block,
+  .analysis-card {
+    padding: 0.85rem;
+  }
+
   .workspace-grid {
     grid-template:
       "editor"
@@ -910,5 +1027,56 @@ input:focus {
 
   .footer-links {
     justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace {
+    padding-top: 1rem;
+  }
+
+  .hero-copy {
+    font-size: 0.9rem;
+  }
+
+  .navbar .container {
+    padding: 0 1rem;
+  }
+
+  .navbar-brand {
+    font-size: 0.9rem;
+  }
+
+  .ghost-link {
+    padding: 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .input-row {
+    gap: 0.4rem;
+  }
+
+  .zone-row select,
+  .builder select {
+    font-size: 1rem;
+  }
+
+  .inspector-heading {
+    display: none;
+  }
+
+  .analysis-card h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
   }
 }

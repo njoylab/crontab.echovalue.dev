@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crontab.echovalue.dev/sitemap.xml
