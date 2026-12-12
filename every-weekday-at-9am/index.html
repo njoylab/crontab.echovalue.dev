@@ -4,10 +4,37 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Run a cron job every weekday at 9 AM | echoValue</title>
-		<meta name="description" content="Run at 09:00 Monday through Friday in the scheduler’s time zone. The range includes both Monday and Friday." />
+		<meta name="description" content="Use 0 9 * * MON-FRI to run a cron job at 9 AM Monday through Friday. Check the numeric equivalent and shift a report to 9:30 AM." />
 		<link rel="canonical" href="https://crontab.echovalue.dev/every-weekday-at-9am/" />
 		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 		<link rel="stylesheet" href="../styles.css?v=7" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="echoValue" />
+		<meta property="og:url" content="https://crontab.echovalue.dev/every-weekday-at-9am/" />
+		<meta property="og:title" content="Run a cron job every weekday at 9 AM | echoValue" />
+		<meta property="og:description" content="Use 0 9 * * MON-FRI to run a cron job at 9 AM Monday through Friday. Check the numeric equivalent and shift a report to 9:30 AM." />
+		<meta property="og:image" content="https://crontab.echovalue.dev/every-weekday-at-9am/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="0 9 * * MON-FRI — Weekdays at 9 AM" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Run a cron job every weekday at 9 AM | echoValue" />
+		<meta name="twitter:description" content="Use 0 9 * * MON-FRI to run a cron job at 9 AM Monday through Friday. Check the numeric equivalent and shift a report to 9:30 AM." />
+		<meta name="twitter:image" content="https://crontab.echovalue.dev/every-weekday-at-9am/og-image.png" />
+		<meta name="twitter:image:alt" content="0 9 * * MON-FRI — Weekdays at 9 AM" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "Run a cron job every weekday at 9 AM",
+				"description": "Use 0 9 * * MON-FRI to run a cron job at 9 AM Monday through Friday. Check the numeric equivalent and shift a report to 9:30 AM.",
+				"url": "https://crontab.echovalue.dev/every-weekday-at-9am/",
+				"image": "https://crontab.echovalue.dev/every-weekday-at-9am/og-image.png",
+				"inLanguage": "en",
+				"publisher": { "@type": "Organization", "name": "echoValue", "url": "https://www.echovalue.dev/" }
+			}
+		</script>
 	</head>
 	<body>
 		<main class="workspace terms-page cron-guide">
@@ -24,6 +51,13 @@
 				<p>Use 09:30 for a weekday report. Select the same time zone as your scheduler in the preview to check when the report will arrive.</p>
 				<p><a href="../#cron=30+9+*+*+MON-FRI"><code>30 9 * * MON-FRI</code> · Preview this variation</a></p>
 			</article>
+			<nav class="content-section" aria-label="Related schedules">
+				<h2>Related schedules</h2>
+				<div class="related-row">
+					<a href="../every-monday/">Every Monday</a>
+					<a href="../every-15-minutes/">Every 15 minutes</a>
+				</div>
+			</nav>
 		</main>
 	</body>
 </html>

@@ -43,7 +43,13 @@ Then open [http://localhost:8000](http://localhost:8000).
 - Open **Build a schedule** to set individual fields. Editing a macro through the builder expands it into its five fields. Lists and ranges entered in the text editor are preserved when other fields change.
 - **Copy** copies the expression. **Copy link** includes the expression and the selected time zone in the URL fragment, e.g. `/#cron=0+9+*+*+MON-FRI&tz=Europe%2FRome`. Anyone with the URL can read those values.
 - Guide links omit the zone to use the reader's local time. If a browser does not recognize a linked zone, the preview falls back to UTC with a warning.
-- The four static schedule guides link directly to the prefilled editor. Serve their directories alongside the root files, including `robots.txt` and `sitemap.xml`.
+- The static schedule guides link directly to the prefilled editor. Serve their directories alongside the root files, including `robots.txt` and `sitemap.xml`.
+
+## Search and sharing
+
+- Each guide has a canonical directory URL, links to two related guides and two examples that open the parser. Add new guides to the home page and `sitemap.xml` together.
+- The home page and each guide use their own 1200 × 630 `og-image.png` for social previews. Render `og-image.svg` at its original size for the home page. For guides, use the same layout with the guide label and its primary cron expression.
+- Keep the home page FAQ text in sync with the JSON-LD. The tests check structured data, social images and internal links locally.
 
 ## Tests
 

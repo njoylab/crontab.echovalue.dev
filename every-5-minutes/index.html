@@ -4,10 +4,37 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Run a cron job every 5 minutes | echoValue</title>
-		<meta name="description" content="Use */5 in the minute field to run a task twelve times an hour. Each hour starts a new cycle at minute zero." />
+		<meta name="description" content="Use */5 * * * * to run a cron job every five minutes. See the minute marks and shift the start by two minutes to stagger jobs." />
 		<link rel="canonical" href="https://crontab.echovalue.dev/every-5-minutes/" />
 		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 		<link rel="stylesheet" href="../styles.css?v=7" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="echoValue" />
+		<meta property="og:url" content="https://crontab.echovalue.dev/every-5-minutes/" />
+		<meta property="og:title" content="Run a cron job every 5 minutes | echoValue" />
+		<meta property="og:description" content="Use */5 * * * * to run a cron job every five minutes. See the minute marks and shift the start by two minutes to stagger jobs." />
+		<meta property="og:image" content="https://crontab.echovalue.dev/every-5-minutes/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="*/5 * * * * — Every 5 minutes" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Run a cron job every 5 minutes | echoValue" />
+		<meta name="twitter:description" content="Use */5 * * * * to run a cron job every five minutes. See the minute marks and shift the start by two minutes to stagger jobs." />
+		<meta name="twitter:image" content="https://crontab.echovalue.dev/every-5-minutes/og-image.png" />
+		<meta name="twitter:image:alt" content="*/5 * * * * — Every 5 minutes" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "Run a cron job every 5 minutes",
+				"description": "Use */5 * * * * to run a cron job every five minutes. See the minute marks and shift the start by two minutes to stagger jobs.",
+				"url": "https://crontab.echovalue.dev/every-5-minutes/",
+				"image": "https://crontab.echovalue.dev/every-5-minutes/og-image.png",
+				"inLanguage": "en",
+				"publisher": { "@type": "Organization", "name": "echoValue", "url": "https://www.echovalue.dev/" }
+			}
+		</script>
 	</head>
 	<body>
 		<main class="workspace terms-page cron-guide">
@@ -24,6 +51,13 @@
 				<p>Run at :02, :07, :12 and so on through :57. This can help stagger jobs that would otherwise start together.</p>
 				<p><a href="../#cron=2-59%2F5+*+*+*+*"><code>2-59/5 * * * *</code> · Preview this variation</a></p>
 			</article>
+			<nav class="content-section" aria-label="Related schedules">
+				<h2>Related schedules</h2>
+				<div class="related-row">
+					<a href="../every-15-minutes/">Every 15 minutes</a>
+					<a href="../every-hour/">Every hour</a>
+				</div>
+			</nav>
 		</main>
 	</body>
 </html>

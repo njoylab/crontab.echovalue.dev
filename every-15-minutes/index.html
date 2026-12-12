@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Run a cron job every 15 minutes | echoValue</title>
+		<meta name="description" content="Use */15 * * * * to run a cron job at :00, :15, :30 and :45. Compare a step with a fixed minute and limit runs to working hours." />
+		<link rel="canonical" href="https://crontab.echovalue.dev/every-15-minutes/" />
+		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../styles.css?v=7" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="echoValue" />
+		<meta property="og:url" content="https://crontab.echovalue.dev/every-15-minutes/" />
+		<meta property="og:title" content="Run a cron job every 15 minutes | echoValue" />
+		<meta property="og:description" content="Use */15 * * * * to run a cron job at :00, :15, :30 and :45. Compare a step with a fixed minute and limit runs to working hours." />
+		<meta property="og:image" content="https://crontab.echovalue.dev/every-15-minutes/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="*/15 * * * * — Every 15 minutes" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Run a cron job every 15 minutes | echoValue" />
+		<meta name="twitter:description" content="Use */15 * * * * to run a cron job at :00, :15, :30 and :45. Compare a step with a fixed minute and limit runs to working hours." />
+		<meta name="twitter:image" content="https://crontab.echovalue.dev/every-15-minutes/og-image.png" />
+		<meta name="twitter:image:alt" content="*/15 * * * * — Every 15 minutes" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "Run a cron job every 15 minutes",
+				"description": "Use */15 * * * * to run a cron job at :00, :15, :30 and :45. Compare a step with a fixed minute and limit runs to working hours.",
+				"url": "https://crontab.echovalue.dev/every-15-minutes/",
+				"image": "https://crontab.echovalue.dev/every-15-minutes/og-image.png",
+				"inLanguage": "en",
+				"publisher": { "@type": "Organization", "name": "echoValue", "url": "https://www.echovalue.dev/" }
+			}
+		</script>
+	</head>
+	<body>
+		<main class="workspace terms-page cron-guide">
+			<a href="../" class="navbar-brand">echoValue <span class="brand-product">crontab</span></a>
+			<article class="terms-content">
+				<p class="section-label">Cron guide</p>
+				<h1>Run a cron job every 15 minutes</h1>
+				<p class="hero-copy">The minute field <code>*/15</code> selects each quarter hour. If you enable a job at 10:07, its next four runs are 10:15, 10:30, 10:45 and 11:00.</p>
+				<p class="guide-expression"><code>*/15 * * * *</code></p>
+				<a class="ghost-link" href="../#cron=*%2F15+*+*+*+*">Open in parser</a>
+				<h2>What happens if you leave out the slash?</h2>
+				<p><code>15 * * * *</code> runs just once per hour, at minute 15. For four runs per hour, <code>0,15,30,45 * * * *</code> lists the same minutes as <code>*/15 * * * *</code>.</p>
+				<h2>Poll every quarter hour during office hours</h2>
+				<p>For a weekday window from 09:00 up to 17:00, use hours 9 through 16. The last run is 16:45. Including hour 17 would add four more runs through 17:45.</p>
+				<p><a href="../#cron=*%2F15+9-16+*+*+MON-FRI"><code>*/15 9-16 * * MON-FRI</code> · Preview this variation</a></p>
+			</article>
+			<nav class="content-section" aria-label="Related schedules">
+				<h2>Related schedules</h2>
+				<div class="related-row">
+					<a href="../every-5-minutes/">Every 5 minutes</a>
+					<a href="../every-weekday-at-9am/">Weekdays at 9 AM</a>
+				</div>
+			</nav>
+		</main>
+	</body>
+</html>

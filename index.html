@@ -4,15 +4,8 @@
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Cron Expression Parser and Explainer | echoValue</title>
-		<meta
-			name="description"
-			content="Parse cron expressions in the browser, explain schedules in plain language, and preview the next runs. Supports five-field cron syntax and shortcuts like @daily."
-		/>
-		<meta
-			name="keywords"
-			content="cron parser, cron expression parser, crontab parser, cron schedule explainer, cron expression tool, crontab guru alternative"
-		/>
+		<title>Cron Expression Parser and Generator | echoValue</title>
+		<meta name="description" content="Build and check five-field cron expressions. Read the schedule in plain English, preview the next five runs in your time zone and share a link." />
 		<meta name="author" content="Emiliano Saurin" />
 		<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
 		<link rel="canonical" href="https://crontab.echovalue.dev/" />
@@ -33,23 +26,18 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="echoValue" />
 		<meta property="og:url" content="https://crontab.echovalue.dev/" />
-		<meta property="og:title" content="Cron Expression Parser and Explainer | echoValue" />
-		<meta
-			property="og:description"
-			content="Parse cron expressions in the browser, explain schedules in plain language, and preview the next runs."
-		/>
-		<meta property="og:image" content="https://crontab.echovalue.dev/og-image.svg" />
-		<meta property="og:image:type" content="image/svg+xml" />
+		<meta property="og:title" content="Cron Expression Parser and Generator | echoValue" />
+		<meta property="og:description" content="Build and check five-field cron expressions. Read the schedule in plain English, preview the next five runs in your time zone and share a link." />
+		<meta property="og:image" content="https://crontab.echovalue.dev/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content="https://crontab.echovalue.dev/" />
-		<meta property="twitter:title" content="Cron Expression Parser and Explainer | echoValue" />
-		<meta
-			property="twitter:description"
-			content="Parse cron expressions in the browser, explain schedules in plain language, and preview the next runs."
-		/>
-		<meta property="twitter:image" content="https://crontab.echovalue.dev/og-image.svg" />
+		<meta property="og:image:alt" content="echoValue Cron Expression Parser and Explainer showing */15 * * * * as every 15 minutes" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Cron Expression Parser and Generator | echoValue" />
+		<meta name="twitter:description" content="Build and check five-field cron expressions. Read the schedule in plain English, preview the next five runs in your time zone and share a link." />
+		<meta name="twitter:image" content="https://crontab.echovalue.dev/og-image.png" />
+		<meta name="twitter:image:alt" content="echoValue Cron Expression Parser and Explainer showing */15 * * * * as every 15 minutes" />
 		<link rel="stylesheet" href="./styles.css?v=7" />
 		<script type="application/ld+json">
 			{
@@ -78,7 +66,7 @@
 					{
 						"@type": "WebApplication",
 						"@id": "https://crontab.echovalue.dev/#app",
-						"name": "echoValue Cron Expression Parser",
+						"name": "echoValue Cron Expression Parser and Generator",
 						"url": "https://crontab.echovalue.dev/",
 						"applicationCategory": "DeveloperApplication",
 						"operatingSystem": "Web",
@@ -89,13 +77,16 @@
 							"price": "0",
 							"priceCurrency": "USD"
 						},
-						"description": "A client-side tool to parse cron expressions, explain schedules in plain language, and preview upcoming runs.",
+						"description": "Build and check five-field cron expressions. Read the schedule in plain English, preview the next five runs in your time zone and share a link.",
 						"featureList": [
 							"Five-field cron expression parsing",
 							"Shortcut support such as @daily and @hourly",
 							"Plain-language schedule explanation",
-							"Next run preview in the browser"
-						]
+							"Visual schedule builder",
+							"Next five runs in a selected time zone",
+							"Shareable schedule links"
+						],
+						"image": "https://crontab.echovalue.dev/og-image.png"
 					},
 					{
 						"@type": "FAQPage",
@@ -103,18 +94,42 @@
 						"mainEntity": [
 							{
 								"@type": "Question",
-								"name": "What cron format does this tool support?",
+								"name": "What cron format is supported?",
 								"acceptedAnswer": {
 									"@type": "Answer",
-									"text": "It supports classic five-field cron syntax: minute, hour, day of month, month, and weekday, plus shortcuts such as @daily and @hourly."
+									"text": "The parser accepts five fields in order — minute, hour, day of month, month and weekday. It also recognizes shortcuts such as @daily and @hourly."
 								}
 							},
 							{
 								"@type": "Question",
-								"name": "Does this cron parser run in the browser?",
+								"name": "Does parsing leave the browser?",
 								"acceptedAnswer": {
 									"@type": "Answer",
-									"text": "Yes. Parsing, validation, schedule explanation, and next run preview are handled client-side in the browser."
+									"text": "No. Validation, explanation, and next-run preview are handled client-side."
+								}
+							},
+							{
+								"@type": "Question",
+								"name": "Which time zone does the preview use?",
+								"acceptedAnswer": {
+									"@type": "Answer",
+									"text": "The default is your browser’s time zone. Choose UTC or the zone used by your scheduler. The preview skips missing times and includes both occurrences of a repeated hour. Your scheduler may handle clock changes differently."
+								}
+							},
+							{
+								"@type": "Question",
+								"name": "What does Copy link share?",
+								"acceptedAnswer": {
+									"@type": "Answer",
+									"text": "The expression and selected time zone are in the URL fragment. Anyone with the link can see both. Copy alone copies just the expression."
+								}
+							},
+							{
+								"@type": "Question",
+								"name": "Are seconds supported?",
+								"acceptedAnswer": {
+									"@type": "Answer",
+									"text": "No. This tool intentionally focuses on portable five-field crontab expressions."
 								}
 							}
 						]
@@ -152,7 +167,7 @@
 						<p class="section-label">Developer utility</p>
 						<h1>Cron Expression Parser</h1>
 						<p class="hero-copy">
-							Parse five-field cron schedules, explain them in plain language, and preview upcoming runs directly in your browser.
+							Build or paste a five-field cron expression. See what it means and preview the next five runs in your time zone.
 						</p>
 					</div>
 				</section>
@@ -267,8 +282,11 @@
 					<h2 id="guides-title">Common cron schedules</h2>
 					<div class="related-row">
 						<a href="./every-5-minutes/">Every 5 minutes</a>
+						<a href="./every-15-minutes/">Every 15 minutes</a>
 						<a href="./every-hour/">Every hour</a>
+						<a href="./every-day-at-midnight/">Every day at midnight</a>
 						<a href="./every-weekday-at-9am/">Weekdays at 9 AM</a>
+						<a href="./every-monday/">Every Monday</a>
 						<a href="./first-day-of-month/">First day of the month</a>
 					</div>
 				</section>
@@ -281,7 +299,7 @@
 					<div class="faq-list">
 						<details>
 							<summary>What cron format is supported?</summary>
-							<p>Classic five-field cron syntax: minute, hour, day of month, month, and weekday.</p>
+							<p>The parser accepts five fields in order — minute, hour, day of month, month and weekday. It also recognizes shortcuts such as @daily and @hourly.</p>
 						</details>
 						<details>
 							<summary>Does parsing leave the browser?</summary>

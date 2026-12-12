@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Run a cron job every Monday | echoValue</title>
+		<meta name="description" content="Use 0 0 * * MON to run a weekly cron job on Monday. See the numeric equivalent, schedule a 9 AM report and avoid a day-of-month mistake." />
+		<link rel="canonical" href="https://crontab.echovalue.dev/every-monday/" />
+		<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+		<link rel="stylesheet" href="../styles.css?v=7" />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="echoValue" />
+		<meta property="og:url" content="https://crontab.echovalue.dev/every-monday/" />
+		<meta property="og:title" content="Run a cron job every Monday | echoValue" />
+		<meta property="og:description" content="Use 0 0 * * MON to run a weekly cron job on Monday. See the numeric equivalent, schedule a 9 AM report and avoid a day-of-month mistake." />
+		<meta property="og:image" content="https://crontab.echovalue.dev/every-monday/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="0 0 * * MON — Every Monday" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="Run a cron job every Monday | echoValue" />
+		<meta name="twitter:description" content="Use 0 0 * * MON to run a weekly cron job on Monday. See the numeric equivalent, schedule a 9 AM report and avoid a day-of-month mistake." />
+		<meta name="twitter:image" content="https://crontab.echovalue.dev/every-monday/og-image.png" />
+		<meta name="twitter:image:alt" content="0 0 * * MON — Every Monday" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "TechArticle",
+				"headline": "Run a cron job every Monday",
+				"description": "Use 0 0 * * MON to run a weekly cron job on Monday. See the numeric equivalent, schedule a 9 AM report and avoid a day-of-month mistake.",
+				"url": "https://crontab.echovalue.dev/every-monday/",
+				"image": "https://crontab.echovalue.dev/every-monday/og-image.png",
+				"inLanguage": "en",
+				"publisher": { "@type": "Organization", "name": "echoValue", "url": "https://www.echovalue.dev/" }
+			}
+		</script>
+	</head>
+	<body>
+		<main class="workspace terms-page cron-guide">
+			<a href="../" class="navbar-brand">echoValue <span class="brand-product">crontab</span></a>
+			<article class="terms-content">
+				<p class="section-label">Cron guide</p>
+				<h1>Run a cron job every Monday</h1>
+				<p class="hero-copy">Use <code>MON</code> or <code>1</code> in the last field for Monday. The two zeros schedule the job at midnight as Sunday turns into Monday.</p>
+				<p class="guide-expression"><code>0 0 * * MON</code></p>
+				<a class="ghost-link" href="../#cron=0+0+*+*+MON">Open in parser</a>
+				<h2>Why leave the day of the month unrestricted?</h2>
+				<p>In this parser, <code>0 0 1 * MON</code> matches every Monday <em>and</em> the first day of each month. For example, a month that starts on Thursday adds a Thursday run. Keep the third field at <code>*</code> for Mondays only.</p>
+				<h2>Send a weekly report at 9 AM</h2>
+				<p>Change the second field to 9 and leave the minute at 0. Check the preview in the time zone used by the scheduler, especially if the report goes to a team in another country.</p>
+				<p><a href="../#cron=0+9+*+*+MON"><code>0 9 * * MON</code> · Preview this variation</a></p>
+			</article>
+			<nav class="content-section" aria-label="Related schedules">
+				<h2>Related schedules</h2>
+				<div class="related-row">
+					<a href="../every-weekday-at-9am/">Weekdays at 9 AM</a>
+					<a href="../first-day-of-month/">First day of the month</a>
+				</div>
+			</nav>
+		</main>
+	</body>
+</html>
