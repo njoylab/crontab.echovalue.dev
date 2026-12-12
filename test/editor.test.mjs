@@ -50,7 +50,8 @@ function structuredData(html) {
 
 test("all guides are discoverable from the home page and sitemap", () => {
   const urls = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
-  assert.deepEqual(urls.sort(), [site, site + "toc.html", ...guides.map(slug => site + slug + "/")].sort());
+  assert.ok(read("toc.html").includes(`rel="canonical" href="${site}toc"`));
+  assert.deepEqual(urls.sort(), [site, site + "toc", ...guides.map(slug => site + slug + "/")].sort());
   assert.ok(read("robots.txt").includes("Sitemap: " + site + "sitemap.xml"));
   for (const slug of guides) {
     assert.ok(home.includes(`href="./${slug}/"`), slug);
